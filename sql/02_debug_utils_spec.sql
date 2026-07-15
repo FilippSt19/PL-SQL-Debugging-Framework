@@ -13,17 +13,21 @@ CREATE OR REPLACE PACKAGE debug_utils is --global debug flag
         PROCEDURE enable_debug;
         PROCEDURE disable_debug;
         PROCEDURE log_msg( 
-            p_message VARCHAR2
+            p_module_name IN VARCHAR2,
+            p_line_no IN NUMBER,
+            p_message IN VARCHAR2
         );
 
          PROCEDURE log_variable(
-        p_name  VARCHAR2,
-        p_value VARCHAR2
+        P_module_name IN VARCHAR2,
+        p_line_no IN NUMBER,
+        p_name  IN VARCHAR2,
+        p_value IN VARCHAR2
         );
 
          PROCEDURE log_error(
-        p_proc VARCHAR2,
-        p_err  VARCHAR2
+        p_proc IN VARCHAR2,
+        p_err  IN VARCHAR2
         );
 
 END debug_utils;
