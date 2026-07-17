@@ -1,10 +1,33 @@
 /*
 Project : PL/SQL Debugging Framework
 File    : 05_test_debug_framework.sql
-Purpose : Tests the debugging framework.
+Author  : Filip Stanciu
+Purpose : Tests the debugging framework and salary adjustment procedure.
 */
 
+-- Reset sample data
+
+UPDATE employees
+SET salary =
+    CASE employee_id
+        WHEN 101 THEN 5000
+        WHEN 102 THEN 4200
+        WHEN 103 THEN 6100
+        WHEN 104 THEN 3800
+        WHEN 105 THEN 7000
+        WHEN 106 THEN 4500
+    END;
+
+DELETE FROM debug_log;
+
+COMMIT;
+
+
+-- Test DEBUG_UTILS package
+
+
 BEGIN
+
     debug_utils.enable_debug;
 
     debug_utils.log_msg(
@@ -27,3 +50,51 @@ BEGIN
 
 END;
 /
+
+-- Employees BEFORE procedure
+
+SELECT
+    employee_id,
+    first_name,
+    last_name,
+    salary,
+    commission_pct
+FROM employees
+ORDER BY employee_id;
+
+
+-- Execute business procedure
+
+BEGIN
+
+    debug_utils.enable_debug;
+
+    adjust_salaries_by_commission;
+
+    COMMIT;
+
+END;
+/
+
+-- Employees AFTER procedure
+
+SELECT
+    employee_id,
+    first_name,
+    last_name,
+    salary,
+    commission_pct
+FROM employees
+ORDER BY employee_id;
+
+-- Debug log
+
+SELECT
+    log_id,
+    log_time,
+    module_name,
+    line_no,
+    log_message,
+    session_id
+FROM debug_log
+ORDER BY log_id;

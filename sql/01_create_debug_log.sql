@@ -15,7 +15,7 @@ CREATE TABLE debug_log (
         DEFAULT SYSTIMESTAMP
         NOT NULL,
 
-    module_name VARCHAR2(100),
+    module_name VARCHAR2(100) NOT NULL,
 
     line_no NUMBER,
 
