@@ -25,6 +25,7 @@ The business procedure updates employee salaries based on the commission percent
 
 ## Project Structure
 
+```
 sql/
 │
 ├── 00_create_employees.sql
@@ -34,6 +35,7 @@ sql/
 ├── 04_adjust_salaries_by_commission.sql
 ├── 05_test_debug_framework.sql
 └── 06_cleanup.sql
+```
 
 ### Debug Framework
 
